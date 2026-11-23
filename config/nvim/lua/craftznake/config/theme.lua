@@ -13,6 +13,22 @@ local function hex(value)
     return string.format("#%06x", value)
 end
 
+local function rgb(value)
+    if type(value) ~= "string" or not value:match("^#%x%x%x%x%x%x$") then return nil end
+    return tonumber(value:sub(2, 3), 16), tonumber(value:sub(4, 5), 16), tonumber(value:sub(6, 7), 16)
+end
+
+-- Mix `fg` into `bg` just enough to lift a background into an overlay.
+local function blend(bg, fg, amount)
+    local br, bgr, bb = rgb(bg)
+    local fr, fgr, fb = rgb(fg)
+    if not br or not fr then return bg end
+    local function mix(a, b)
+        return math.floor(a + (b - a) * amount + 0.5)
+    end
+    return string.format("#%02x%02x%02x", mix(br, fr), mix(bgr, fgr), mix(bb, fb))
+end
+
 function M.color(group, key)
     return hex(M.get_hl(group)[key]) or "none"
 end
@@ -92,12 +108,19 @@ local function apply_statusline()
     vim.api.nvim_set_hl(0, "WinSeparator", { bg = bg, fg = p.dim, cterm = {} })
 end
 
+-- Floats (themery, noice, oil preview) sit on the same bg as the editor: a
+-- theme's lighter NormalFloat bg reads as a separate pane, not an overlay.
+-- The LSP documentation floats get a lifted bg back through HoverFloat (see
+-- the FileType autocmd in config/autocmds.lua) so hover still stands out.
 local function apply_floats()
     local p = M.palette()
     local bg = p.transparent and "none" or p.bg
+    local lifted = p.transparent and "none" or blend(p.bg, p.fg, 0.1)
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = bg, fg = p.fg, cterm = {} })
     vim.api.nvim_set_hl(0, "FloatBorder", { bg = bg, fg = p.border, cterm = {} })
     vim.api.nvim_set_hl(0, "FloatTitle", { bg = bg, fg = p.fg, bold = true, cterm = {} })
+    vim.api.nvim_set_hl(0, "HoverFloat", { bg = lifted, fg = p.fg, cterm = {} })
+    vim.api.nvim_set_hl(0, "HoverBorder", { bg = lifted, fg = p.border, cterm = {} })
 end
 
 function M.setup()

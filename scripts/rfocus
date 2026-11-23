@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# rfocus — focus a pane/terminal by direction, via the rexa CLI.
+# Usage: rfocus left|right|up|down [--worktree PATH]
+set -euo pipefail
+dir=${1:-}; wt=()
+[[ ${2:-} == --worktree ]] && wt=(--worktree "$3")
+
+json=$(rexa layout show --json "${wt[@]}")
+panes=($(jq -r '.panes[].address' <<<"$json"))   # left -> right
+cur=$(jq -r '
+ (.panes[] | select(.focused) | .address) as $p
+ | (.panes[] | select(.address == $p) | .tabs[] | select(.shown)
+    | .terminals[] | select(.focused) | .address) // $p
+' <<<"$json")
+pane=${cur%%.*}; target=
+
+focus_pane() { local i j
+ for i in "${!panes[@]}"; do
+   [[ ${panes[i]} == "$pane" ]] || continue
+   j=$(( i + $1 ))
+   (( j >= 0 && j < ${#panes[@]} )) && target=${panes[j]}
+   return 0
+ done; }
+
+focus_terminal() { local cols terms i j
+ read -r cols terms <<<"$(jq -r --arg p "$pane" '
+   .panes[] | select(.address == $p) | .tabs[] | select(.shown)
+   | "\(.columns) \([.terminals[].address] | join(" "))"' <<<"$json" | head -1)"
+ terms=($terms)
+ for i in "${!terms[@]}"; do
+   [[ ${terms[i]} == "$cur" ]] || continue
+   j=$(( i + $1 ))
+   (( j >= 0 && j < ${#terms[@]} )) && target=${terms[j]}
+   return 0
+ done; }
+
+case $dir in
+ left)  focus_pane -1 ;;
+ right) focus_pane +1 ;;
+ up|down)
+   step=$(jq -r --arg p "$pane" '.panes[]|select(.address==$p)|.tabs[]|select(.shown)|.columns' <<<"$json" | head -1)
+   [[ ${step:-1} -gt 1 ]] || step=1
+   [[ $dir == up ]] && step=$(( -step ))
+   focus_terminal "$step"
+   [[ -z $target ]] && focus_pane "$([[ $dir == up ]] && echo -1 || echo +1)"
+   ;;
+ *) echo "usage: rfocus left|right|up|down [--worktree PATH]" >&2; exit 2 ;;
+esac
+
+[[ -z $target ]] && exit 1
+rexa layout focus "$target" "${wt[@]}" >/dev/null

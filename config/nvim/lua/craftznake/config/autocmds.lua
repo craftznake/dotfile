@@ -18,6 +18,24 @@ autocmd({ "TextYankPost" }, {
     end,
 })
 
+autocmd("FileType", {
+    group = CraftznakeGroup,
+    pattern = "markdown",
+    callback = function(ev)
+        -- LSP documentation floats (hover, signature help, diagnostics) open a
+        -- markdown buffer in a float. Lift their bg so they stay readable as an
+        -- overlay now that NormalFloat matches the editor bg (theme.lua).
+        local win = vim.fn.bufwinid(ev.buf)
+        if win == -1 or vim.api.nvim_win_get_config(win).relative == "" then return end
+        vim.wo[win].winhighlight = table.concat({
+            "Normal:HoverFloat",
+            "NormalFloat:HoverFloat",
+            "FloatBorder:HoverBorder",
+            "FloatTitle:HoverFloat",
+        }, ",")
+    end,
+})
+
 autocmd("LspAttach", {
     group = CraftznakeGroup,
     callback = function(ev)

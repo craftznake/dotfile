@@ -13,6 +13,7 @@ ${custom.jj}\
 $cmd_duration\
 $status\
 $fill\
+$python\
 $nix_shell\
 ${custom.aws_ctx}\
 ${custom.kube_ctx}\

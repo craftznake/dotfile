@@ -48,6 +48,8 @@ vim.opt.wildignore:append({ "*/node_modules/*" })
 vim.opt.splitbelow = true     -- Put new windows below current
 vim.opt.splitright = true     -- Put new windows right of current
 vim.opt.splitkeep = "cursor"
+-- vim.opt.winborder = ""  -- Border every float that does not set its own (hover, signature, diagnostics)
+vim.o.winborder = 'solid'
 
 vim.opt.updatetime = 50
 

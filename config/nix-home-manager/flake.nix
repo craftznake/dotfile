@@ -13,9 +13,11 @@
     };
     jj-starship-overlay = {
       url = "github:dmmulroy/jj-starship";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     herdr = {
       url = "github:herdrdev/herdr-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-registry = {
       url = "github:nixos/flake-registry";

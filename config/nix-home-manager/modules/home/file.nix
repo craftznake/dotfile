@@ -87,11 +87,6 @@ in
       target = ".config/karabiner/karabiner.json";
       force = true;
     };
-    "nvim" = {
-      source = "${dotconfigs}/config/nvim";
-      target = ".config/nvim";
-      recursive = true;
-    };
     "vimrc" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotconfigs}/config/vim/vimrc";
       target = ".vimrc";
@@ -158,13 +153,10 @@ in
       target = ".config/alacritty";
       recursive = true;
     };
-    # "fish" = {
-    #   source = "${dotconfigs}/config/fish";
-    #   target = ".config/fish";
-    #   recursive = true;
-    # };
   }
   // liveTree ".config/aerospace" "${dotconfigs}/config/aerospace"
   // liveTree ".config/zsh" "${dotconfigs}/config/zsh"
+  // liveTree ".config/nvim" "${dotconfigs}/config/nvim"
+  // liveTree ".config/fish" "${dotconfigs}/config/fish"
   // liveTree ".scripts" "${dotconfigs}/scripts";
 }
