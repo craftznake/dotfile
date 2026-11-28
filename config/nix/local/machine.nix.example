@@ -1,0 +1,8 @@
+# Copy to local/machine.nix and fill in. local/ is gitignored: never commit it.
+{
+     host = "my-mac"; # scutil --get LocalHostName
+     user = "myuser"; # whoami
+     uid = 501; # id -u
+     home = "/Users/myuser"; # echo $HOME
+     system = "aarch64-darwin"; # uname -m: arm64 -> aarch64-darwin
+}
