@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  username,
   config,
   ...
 }:
@@ -11,8 +10,8 @@
 #
 ################################
 let
-  dotconfigs = "/Users/${username}/dotfile";
-  antidoteFolder = "/Users/${username}/.antidote";
+  dotconfigs = "${config.home.homeDirectory}/dotfile";
+  antidoteFolder = "${config.home.homeDirectory}/.antidote";
   antidote = pkgs.fetchFromGitHub {
     owner = "mattmc3";
     repo = "antidote";
@@ -66,7 +65,7 @@ in
     };
     initContent = ''
       source ~/.config/zsh/index.zsh
-      if [[ $(uname -m) == 'arm64' ]]; then
+      if [ -x /opt/homebrew/bin/brew ]; then
           eval "$(/opt/homebrew/bin/brew shellenv)"
       fi
     '';

@@ -5,13 +5,6 @@
 #
 #################################
 {
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      allowUnfreePredicate = (_: true);
-    };
-  };
-
   home = {
     packages = with pkgs; [
       (rust-bin.stable.latest.default.override {
@@ -71,8 +64,8 @@
       ripgrep
       shfmt
       starship
-      terraform
-      terraformer
+      # terraform
+      # terraformer
       tmux
       tpack
       tree

@@ -1,4 +1,4 @@
-{ username, ... }:
+{ pkgs, lib, ... }:
 #########################
 #
 # Home manager system config
@@ -6,11 +6,9 @@
 #########################
 {
   # Nicely reload system units when changing configs
-  systemd.user.startServices = "sd-switch";
+  systemd.user.startServices = lib.mkIf pkgs.stdenv.isLinux "sd-switch";
 
   home = {
-    username = "${username}";
-    homeDirectory = "/Users/${username}";
     stateVersion = "24.05";
   };
 }
