@@ -298,10 +298,6 @@ vim.api.nvim_create_user_command("DiagAll", function()
     diag_qflist("Diagnostics (all buffers)", nil)
 end, { desc = "Pull diagnostics for all buffers into quickfix" })
 
--- <leader>x is the "diagnostics/quickfix" group (see 00-whichkey.lua)
-vim.keymap.set("n", "<leader>xq", "<cmd>Diag<CR>", { desc = "[Q]uickfix diagnostics (buffer)" })
-vim.keymap.set("n", "<leader>xQ", "<cmd>DiagAll<CR>", { desc = "Quickfix diagnostics (all buffers)" })
-
 require("goplements").setup({})
 vim.filetype.add({
     extension = { zsh = "sh" },

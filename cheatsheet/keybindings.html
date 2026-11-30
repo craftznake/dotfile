@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Keybindings — dotfile cheatsheet</title>
+<style>
+  :root {
+    --bg: #191b1b;
+    --bg-soft: #202323;
+    --panel: #262929;
+    --panel-2: #2c3030;
+    --line: #3a3f3d;
+    --line-soft: #303534;
+    --fg: #ebdbb2;
+    --fg-dim: #bdae93;
+    --fg-mute: #928374;
+    --yellow: #fabd2f;
+    --orange: #fe8019;
+    --green: #b8bb26;
+    --aqua: #8ec07c;
+    --blue: #83a598;
+    --purple: #d3869b;
+    --red: #fb4934;
+    --key-bg: #343838;
+    --key-edge: #4a504d;
+    --key-fg: #f2e5bc;
+    --radius: 10px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(250, 189, 47, .06), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(131, 165, 152, .06), transparent 55%),
+      var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: min(1500px, calc(100% - 2.5rem));
+    margin: 0 auto;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(25, 27, 27, .88);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+    padding: 1.1rem 0 .9rem;
+  }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .6rem 1rem;
+    margin-bottom: .85rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+
+  h1 .mark { color: var(--yellow); }
+
+  .sub {
+    margin: 0;
+    color: var(--fg-mute);
+    font-size: .86rem;
+  }
+
+  .sub code { color: var(--fg-dim); font-family: var(--mono); font-size: .82rem; }
+
+  .stats {
+    margin-left: auto;
+    display: flex;
+    gap: .45rem;
+    flex-wrap: wrap;
+    font-size: .75rem;
+    color: var(--fg-mute);
+  }
+
+  .stats b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+  .stats span {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 999px;
+    padding: .2rem .6rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    align-items: center;
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .search input {
+    width: 100%;
+    padding: .62rem .9rem .62rem 2.2rem;
+    background: var(--panel);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font: inherit;
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+
+  .search input:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(250, 189, 47, .12);
+  }
+
+  .search input::placeholder { color: var(--fg-mute); }
+
+  .search .icon {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fg-mute);
+    font-size: .85rem;
+    pointer-events: none;
+  }
+
+  .search .hint {
+    position: absolute;
+    right: .55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--fg-mute);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: .05rem .35rem;
+    pointer-events: none;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    flex: 1 1 100%;
+  }
+
+  .filters button,
+  .tools button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--fg-dim);
+    border-radius: 999px;
+    padding: .28rem .7rem;
+    font: inherit;
+    font-size: .76rem;
+    cursor: pointer;
+    transition: all .14s ease;
+    white-space: nowrap;
+  }
+
+  .filters button:hover,
+  .tools button:hover {
+    color: var(--fg);
+    border-color: var(--fg-mute);
+  }
+
+  .filters button[aria-pressed="true"] {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #1d2021;
+    font-weight: 650;
+  }
+
+  .filters button .n {
+    opacity: .65;
+    font-variant-numeric: tabular-nums;
+    margin-left: .25rem;
+  }
+
+  .tools { display: flex; gap: .35rem; margin-left: auto; }
+
+  .legend {
+    margin-top: .7rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.1rem;
+    font-size: .74rem;
+    color: var(--fg-mute);
+  }
+
+  .legend b { color: var(--fg-dim); font-weight: 600; }
+
+  .legend .keycap { font-size: .72rem; }
+
+  /* ---------- cards ---------- */
+  main {
+    padding: 1.4rem 0 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .col[hidden] { display: none; }
+
+  .col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--bg-soft));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .card[hidden] { display: none; }
+
+  .card > details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .card > details[open] > summary { border-bottom-color: var(--line-soft); }
+
+  .card > details > summary::-webkit-details-marker { display: none; }
+
+  .card > details > summary:hover { background: rgba(255, 255, 255, .02); }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent, var(--yellow));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--yellow)) 18%, transparent);
+    flex: none;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: -.01em;
+    font-weight: 650;
+  }
+
+  .tagline {
+    color: var(--fg-mute);
+    font-size: .74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .count {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: .7rem;
+    color: var(--fg-mute);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .05rem .45rem;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chev {
+    flex: none;
+    color: var(--fg-mute);
+    font-size: .7rem;
+    transition: transform .16s ease;
+  }
+
+  details[open] .chev { transform: rotate(90deg); }
+
+  .card-body { padding: .35rem .95rem 1rem; }
+
+  .note {
+    margin: .55rem 0 .2rem;
+    font-size: .78rem;
+    color: var(--fg-dim);
+    background: rgba(131, 165, 152, .07);
+    border-left: 2px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    padding: .45rem .6rem;
+    line-height: 1.45;
+  }
+
+  .note code { font-family: var(--mono); font-size: .92em; color: var(--fg); }
+
+  .source {
+    margin: .55rem 0 0;
+    font-family: var(--mono);
+    font-size: .68rem;
+    color: var(--fg-mute);
+    word-break: break-all;
+  }
+
+  .source::before { content: "src "; color: var(--fg-mute); opacity: .6; }
+
+  .group { margin-top: .9rem; }
+
+  .group h3 {
+    margin: 0 0 .25rem;
+    font-size: .68rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+  }
+
+  .group h3 .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, max-content) 1fr;
+    gap: .3rem .9rem;
+    padding: .4rem .15rem;
+    border-top: 1px solid var(--line-soft);
+    align-items: baseline;
+  }
+
+  .row:first-of-type { border-top: 0; }
+
+  .row[hidden] { display: none; }
+
+  .keys {
+    white-space: nowrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .18rem;
+  }
+
+  .desc { color: var(--fg-dim); font-size: .84rem; }
+  .desc b { color: var(--fg); font-weight: 600; }
+  .desc .subnote { color: var(--fg-mute); }
+
+  /* keycaps */
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55em;
+    padding: .12rem .38rem;
+    font-family: var(--mono);
+    font-size: .78rem;
+    line-height: 1.35;
+    color: var(--key-fg);
+    background: var(--key-bg);
+    border: 1px solid var(--key-edge);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .keycap.mod { color: var(--yellow); }
+  .keycap.special {
+    color: #1d2021;
+    background: var(--yellow);
+    border-color: #d79921;
+    font-weight: 700;
+  }
+  .keycap.multi { color: var(--aqua); font-size: .74rem; }
+  .legend .keycap, .legend kbd { vertical-align: middle; }
+
+  .plus {
+    color: var(--fg-mute);
+    font-size: .68rem;
+    margin: 0 .02rem;
+  }
+
+  .arrow {
+    color: var(--fg-mute);
+    font-size: .8rem;
+    margin: 0 .15rem;
+  }
+
+  .or {
+    color: var(--fg-mute);
+    font-size: .66rem;
+    font-style: italic;
+    margin: 0 .28rem;
+  }
+
+  .pill {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: .02rem .38rem;
+    border-radius: 999px;
+    font-size: .64rem;
+    font-weight: 650;
+    letter-spacing: .02em;
+    vertical-align: 1px;
+    border: 1px solid transparent;
+  }
+
+  .pill.custom { color: var(--green); border-color: rgba(184, 187, 38, .35); background: rgba(184, 187, 38, .08); }
+  .pill.default { color: var(--fg-mute); border-color: var(--line); background: rgba(255, 255, 255, .02); }
+  .pill.disabled { color: var(--red); border-color: rgba(251, 73, 52, .35); background: rgba(251, 73, 52, .08); }
+  .pill.off { color: var(--purple); border-color: rgba(211, 134, 155, .35); background: rgba(211, 134, 155, .08); }
+
+  .empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--fg-mute);
+    font-size: .9rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.1rem 0 2.5rem;
+    color: var(--fg-mute);
+    font-size: .74rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.2rem;
+  }
+
+  footer code { font-family: var(--mono); color: var(--fg-dim); }
+
+  mark {
+    background: rgba(250, 189, 47, .28);
+    color: var(--fg);
+    border-radius: 2px;
+    padding: 0 .1em;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 780px) {
+    .wrap { width: calc(100% - 1.4rem); }
+    .topbar { position: static; }
+    .row { grid-template-columns: 1fr; gap: .15rem; }
+    .stats { display: none; }
+    .legend { display: none; }
+    .tools { margin-left: 0; }
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    @page { margin: 12mm; }
+    :root {
+      --bg: #fff; --bg-soft: #fff; --panel: #fff; --panel-2: #f3f3f3;
+      --line: #ccc; --line-soft: #e4e4e4; --fg: #111; --fg-dim: #222;
+      --fg-mute: #666; --key-bg: #f4f4f4; --key-edge: #bbb; --key-fg: #111;
+      --shadow: none;
+    }
+    body { background: #fff; font-size: 9.5pt; }
+    .topbar { position: static; background: #fff; backdrop-filter: none; border-bottom: 1px solid #999; }
+    .controls, .tools, .filters, .legend { display: none !important; }
+    .topbar { padding: .5rem 0 .4rem; }
+    main {
+      display: block;
+      column-count: 2;
+      column-gap: .7rem;
+      padding: .7rem 0;
+    }
+    .col { display: contents; }
+    .row { grid-template-columns: 1fr; gap: .1rem; }
+    .card {
+      margin: 0 0 .6rem;
+      overflow: visible;
+      break-inside: auto;
+    }
+    .row { break-inside: avoid; }
+    .group h3 { break-after: avoid; }
+    .card-body { display: block !important; }
+    .keycap { border: 1px solid #888; background: #f6f6f6; color: #111; }
+    .keycap.special { background: #eee; }
+    .pill { border: 1px solid #bbb !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="masthead">
+      <h1><span class="mark">⌨</span> Keybindings</h1>
+      <p class="sub">Every binding in <code>~/dotfile/config</code> — one page</p>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <span class="icon">⌕</span>
+        <input id="q" type="search" placeholder="Search keys or actions — try “split”, “workspace”, “Hyper”, “leader”…" autocomplete="off" spellcheck="false" aria-label="Search keybindings" />
+        <span class="hint">/</span>
+      </div>
+      <div class="tools">
+        <button id="expand" type="button">Expand all</button>
+        <button id="collapse" type="button">Collapse all</button>
+        <button id="print" type="button">Print</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by application"></div>
+    </div>
+
+    <div class="legend">
+      <span><b>Hyper</b> = hold <span class="keycap special">Caps Lock</span> (⌃⌥⌘)</span>
+      <span><b>Leader</b> = <span class="keycap">Space</span></span>
+      <span><b>Prefix</b> = <span class="keycap">⌃Space</span></span>
+      <span>⌘ Cmd · ⌥ Opt · ⌃ Ctrl · ⇧ Shift</span>
+      <span><span class="pill custom">custom</span> configured here</span>
+      <span><span class="pill default">default</span> app default, kept</span>
+      <span><span class="pill disabled">disabled</span> removed</span>
+      <span><span class="pill off">unbound</span> explicitly none</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="cards" aria-live="polite"></main>
+<div class="wrap"><div class="empty" id="empty" hidden>No bindings match that search.</div></div>
+
+<footer class="wrap">
+  <span>Generated from the dotfile configs.</span>
+  <span>Sources: <code>karabiner</code> · <code>aerospace</code> · <code>i3</code> · <code>tmux</code> · <code>herdr</code> · <code>rex</code> · <code>nvim</code> · <code>zsh</code></span>
+  <span>Edit the <code>DATA</code> array in this file to update it.</span>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Data model
+ *   { k: "Hyper+h", d: "left" }            one chord
+ *   { seq: ["⌃Space", "c"], d: "new tab" } a key sequence
+ *   t: "custom" | "default" | "disabled" | "off" | "mode"
+ * ------------------------------------------------------------------ */
+const DATA = [
+  {
+    id: "karabiner",
+    app: "Karabiner Elements",
+    short: "Karabiner",
+    tagline: "computer-level · Caps Lock Hyper layer",
+    accent: "#fb4934",
+    source: "config/karabiner/karabiner.json",
+    note: "Caps Lock is the Hyper key: <b>tap</b> = Escape, <b>hold</b> = ⌃⌥⌘. Every Hyper shortcut below is a real macOS keystroke, so it works in any app. Note the Escape key itself now emits a backtick — CAPS tap is the real Escape.",
+    groups: [
+      {
+        name: "Caps Lock & Hyper",
+        items: [
+          { k: "CapsLock", d: "Escape <span class='subnote'>(tap)</span>", t: "custom" },
+          { k: "CapsLock", d: "Hyper ⌃⌥⌘ <span class='subnote'>(hold)</span>", t: "custom" },
+          { k: "Hyper+Esc", d: "Toggle Caps Lock", t: "custom" },
+          { k: "Hyper+⌘+Space", d: "⌃⌘Space — Emoji picker", t: "custom" },
+          { k: "Shift+Esc", d: "~ (tilde)", t: "custom" },
+          { k: "Esc", d: "` (backtick)", t: "custom" },
+        ],
+      },
+      {
+        name: "Hyper — navigation (vim keys → arrows)",
+        items: [
+          { k: "Hyper+h", d: "← left" },
+          { k: "Hyper+j", d: "↓ down" },
+          { k: "Hyper+k", d: "↑ up" },
+          { k: "Hyper+l", d: "→ right" },
+          { k: "Hyper+⌥+h/j/k/l", d: "⌥← ↓ ↑ → — move by word" },
+          { k: "Hyper+⌘+h/j/k/l", d: "⇧← ↓ ↑ → — select" },
+          { k: "Hyper+⌥+⌘+h/j/k/l", d: "⌥⇧← ↓ ↑ → — select by word" },
+          { k: "Hyper+i", d: "⌘← — start of line" },
+          { k: "Hyper+⌘+i", d: "⇧⌘← — select to line start" },
+          { k: "Hyper+o", d: "⌘→ — end of line" },
+          { k: "Hyper+⌘+o", d: "⇧⌘→ — select to line end" },
+          { k: "Hyper+u", d: "⌘↑ — top of document" },
+          { k: "Hyper+⌘+u", d: "⇧⌘↑ — select to top of document" },
+          { k: "Hyper+p", d: "⌘↓ — end of paragraph" },
+          { k: "Hyper+⌘+p", d: "⇧⌘↓ — select to end of paragraph" },
+        ],
+      },
+      {
+        name: "Hyper — editing & deletion",
+        items: [
+          { k: "Hyper+m", d: "⌫ — delete char before" },
+          { k: "Hyper+,", d: "⌦ — delete char after" },
+          { k: "Hyper+n", d: "⌥⌫ — delete word before" },
+          { k: "Hyper+.", d: "⌥⌦ — delete word after" },
+          { k: "Hyper+⌘+n", d: "delete whole line" },
+          { k: "Hyper+⌘+m", d: "⌥⌫ — delete word before" },
+          { k: "Hyper+⌘+,", d: "⌥⌦ — delete word after" },
+          { k: "Hyper+⌘+.", d: "delete whole line" },
+          { k: "Hyper+⌥+m", d: "move line down" },
+          { k: "Hyper+⌥+,", d: "move line up" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "aerospace",
+    app: "AeroSpace",
+    short: "AeroSpace",
+    tagline: "window manager · macOS · active",
+    accent: "#fabd2f",
+    source: "config/aerospace/aerospace.toml",
+    note: "i3-style tiling. <b>Alt (⌥) is the mod key.</b> Only h/j/k/l move windows — arrow keys are deliberately left free so ⌥←/→ keep doing word-jumps in every app. Moving a window past the workspace edge walks it onto the adjacent monitor.",
+    groups: [
+      {
+        name: "Focus & move",
+        items: [
+          { k: "⌥h/j/k/l", d: "Focus left/down/up/right <span class='subnote'>(wraps)</span>" },
+          { k: "⌥⇧h/j/k/l", d: "Move window left/down/up/right <span class='subnote'>(crosses monitors)</span>" },
+          { k: "⌥⌃h/j/k/l", d: "Join with window left/down/up/right" },
+          { k: "⌥⌃⇧←/↓/↑/→", d: "Move window to monitor left/down/up/right" },
+          { k: "⌥o", d: "Focus back-and-forth" },
+          { k: "⌥Tab", d: "Previous workspace" },
+        ],
+      },
+      {
+        name: "Layout",
+        items: [
+          { k: "⌥s", d: "Layout: vertical accordion" },
+          { k: "⌥w", d: "Layout: horizontal accordion" },
+          { k: "⌥e", d: "Layout: tiles" },
+          { k: "⌥⇧e", d: "Rotate orientation" },
+          { k: "⌥⇧t", d: "Toggle floating / tiling" },
+          { k: "⌥⇧Space", d: "Toggle floating / tiling" },
+          { k: "⌥⇧9", d: "Flatten workspace tree" },
+          { k: "⌥⇧f", d: "Toggle fullscreen" },
+          { k: "⌥=", d: "Balance sizes" },
+        ],
+      },
+      {
+        name: "Workspaces (mnemonics)",
+        items: [
+          { k: "⌥t", d: "<b>T</b> — Terminal / Development" },
+          { k: "⌥b", d: "<b>B</b> — Browser / work web" },
+          { k: "⌥c", d: "<b>C</b> — Communication" },
+          { k: "⌥p", d: "<b>P</b> — Personal" },
+          { k: "⌥n", d: "<b>N</b> — Notes" },
+          { k: "⌥u", d: "<b>U</b> — Utilities" },
+          { k: "⌥⌃t/b/c/p/n/u", d: "Move window to that workspace" },
+        ],
+      },
+      {
+        name: "Resize mode — ⌥r",
+        items: [
+          { k: "⌥r", d: "Enter resize mode" },
+          { k: "h / ←", d: "Shrink width", t: "mode" },
+          { k: "l / →", d: "Grow width", t: "mode" },
+          { k: "j / ↓", d: "Grow height", t: "mode" },
+          { k: "k / ↑", d: "Shrink height", t: "mode" },
+          { k: "Enter / Esc", d: "Back to main mode", t: "mode" },
+        ],
+      },
+      {
+        name: "Windows, apps & config",
+        items: [
+          { k: "⌘h", d: "Minimize (macOS native)" },
+          { k: "⌥⇧q", d: "Close focused window" },
+          { k: "⌥f", d: "Find window — fzf picker" },
+          { k: "⌥Enter", d: "Open new WezTerm" },
+          { k: "⌥⇧c", d: "Reload config" },
+          { k: "⌥⇧r", d: "Restore workspaces from rules" },
+        ],
+      },
+      {
+        name: "App → workspace rules (automatic)",
+        items: [
+          { k: "T", d: "WezTerm · Ghostty · Rex · Rexa" },
+          { k: "B", d: "Firefox · Zoom" },
+          { k: "C", d: "Slack" },
+          { k: "P", d: "Brave · WebKit web content <span class='subnote'>(floating)</span>" },
+          { k: "N", d: "Obsidian" },
+          { k: "U", d: "Finder · System Settings · Activity Monitor · Zscaler · Karabiner Settings" },
+        ],
+      },
+    ],
+  },
+
+
+  {
+    id: "i3",
+    app: "i3",
+    short: "i3",
+    tagline: "window manager · Linux",
+    accent: "#83a598",
+    source: "config/i3/config",
+    note: "Linux i3 config. The mod key is <b>Super</b>. Arrow aliases exist here, but AeroSpace deliberately drops them on macOS.",
+    groups: [
+      {
+        name: "Launch & session",
+        items: [
+          { k: "Super+Return", d: "Open Alacritty" },
+          { k: "Super+q", d: "Kill focused window" },
+          { k: "Super+d", d: "Launcher (polybar scripts)" },
+          { k: "Super+Shift+b / n", d: "Start / exit ibus" },
+          { k: "Super+g", d: "multimonitor script" },
+          { k: "Super+Shift+c", d: "Style switch script" },
+          { k: "Super+Shift+r", d: "Restart i3 in place" },
+          { k: "Super+Shift+e", d: "Power menu" },
+          { k: "Super+r", d: "Resize mode" },
+          { k: "Super+x", d: "Toggle border" },
+          { k: "XF86Audio*", d: "Volume ±10%, mute, mic mute" },
+        ],
+      },
+      {
+        name: "Focus & move",
+        items: [
+          { k: "Super+h/j/k/l", d: "Focus left/down/up/right" },
+          { k: "Super+←/↓/↑/→", d: "Focus (arrow alias)" },
+          { k: "Super+Shift+h/j/k/l", d: "Move window" },
+          { k: "Super+Shift+←/↓/↑/→", d: "Move window (arrow alias)" },
+          { k: "Super+Space", d: "Focus tiling ↔ floating" },
+          { k: "Super+a", d: "Focus parent container" },
+        ],
+      },
+      {
+        name: "Layout",
+        items: [
+          { k: "Super+v", d: "Split vertical" },
+          { k: "Super+Shift+v", d: "Split horizontal" },
+          { k: "Super+f", d: "Toggle fullscreen" },
+          { k: "Super+s", d: "Layout: stacking" },
+          { k: "Super+w", d: "Layout: tabbed" },
+          { k: "Super+e", d: "Toggle split layout" },
+          { k: "Super+Shift+Space", d: "Toggle floating" },
+          { k: "Super+Shift+-", d: "Move to scratchpad" },
+          { k: "Super+-", d: "Show scratchpad" },
+        ],
+      },
+      {
+        name: "Workspaces",
+        items: [
+          { k: "Super+1…Super+0", d: "Switch to workspace 1–10" },
+          { k: "Super+Shift+1…0", d: "Move container to workspace 1–10" },
+          { k: "Super+⌃m", d: "Move workspace to output left" },
+          { k: "Super+⌃s", d: "Move workspace to output right" },
+        ],
+      },
+      {
+        name: "Resize mode — Super+r",
+        items: [
+          { k: "h / ←", d: "Shrink width", t: "mode" },
+          { k: "l / →", d: "Grow width", t: "mode" },
+          { k: "j / ↓", d: "Grow height", t: "mode" },
+          { k: "k / ↑", d: "Shrink height", t: "mode" },
+          { k: "Enter / Esc / Super+r", d: "Back to default mode", t: "mode" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "tmux",
+    app: "tmux",
+    short: "tmux",
+    tagline: "multiplexer · prefix ⌃Space",
+    accent: "#b8bb26",
+    source: "config/tmux/tmux.conf · tpm.conf",
+    note: "Prefix is <b>⌃Space</b> (C-b unbound). Windows and panes count from 1. Mouse on, 50k history. <b>⌃h/j/k/l</b> navigates panes — and is passed through to vim/fzf when they are focused.",
+    groups: [
+      {
+        name: "Prefix",
+        items: [
+          { seq: ["⌃Space", "⌃Space"], d: "Send a literal prefix to the app", t: "custom" },
+          { seq: ["⌃Space", "?"], d: "List all key bindings", t: "default" },
+          { seq: ["⌃Space", ":"], d: "Command prompt", t: "default" },
+          { seq: ["⌃Space", "d"], d: "Detach session", t: "default" },
+          { seq: ["⌃Space", "["], d: "Enter copy mode", t: "default" },
+        ],
+      },
+      {
+        name: "Windows",
+        items: [
+          { seq: ["⌃Space", "c"], d: "New window in current directory", t: "custom" },
+          { seq: ["⌃Space", "n / p"], d: "Next / previous window", t: "default" },
+          { seq: ["⌃Space", "1…9"], d: "Select window by number", t: "default" },
+          { seq: ["⌃Space", ","], d: "Rename window", t: "default" },
+          { seq: ["⌃Space", "&"], d: "Kill window", t: "default" },
+          { seq: ["⌃Space", "w"], d: "Choose window / session tree", t: "default" },
+        ],
+      },
+      {
+        name: "Panes",
+        items: [
+          { seq: ["⌃Space", "%"], d: "Split vertically (side by side)", t: "custom" },
+          { seq: ["⌃Space", "\""], d: "Split horizontally (stacked)", t: "custom" },
+          { seq: ["⌃Space", "x"], d: "Kill pane", t: "default" },
+          { seq: ["⌃Space", "z"], d: "Zoom / unzoom pane", t: "default" },
+          { seq: ["⌃Space", "o"], d: "Cycle panes", t: "default" },
+          { seq: ["⌃Space", ";"], d: "Last (previous) pane", t: "default" },
+          { seq: ["⌃Space", "Space"], d: "Next layout", t: "default" },
+          { seq: ["⌃Space", "{ / }"], d: "Swap pane with previous / next", t: "default" },
+          { seq: ["⌃Space", "←/↓/↑/→"], d: "Select pane by direction", t: "default" },
+        ],
+      },
+      {
+        name: "No prefix — smart navigation",
+        items: [
+          { k: "⌃h/j/k/l", d: "Select pane left/down/up/right <span class='subnote'>(or send key to vim/fzf)</span>", t: "custom" },
+        ],
+      },
+      {
+        name: "Copy mode (vi)",
+        items: [
+          { k: "v", d: "Begin selection", t: "custom" },
+          { k: "y", d: "Copy selection and exit", t: "custom" },
+          { k: "⌃h/j/k/l", d: "Move to pane left/down/up/right", t: "custom" },
+          { k: "hjkl / w / b / e", d: "Vi motions", t: "default" },
+          { k: "/ ?", d: "Search forward / backward", t: "default" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "herdr",
+    app: "Herdr",
+    short: "Herdr",
+    tagline: "multiplexer · prefix ⌃Space",
+    accent: "#8ec07c",
+    source: "config/herdr/config.toml",
+    note: "tmux-style multiplexer. Prefix <b>⌃Space</b>. Pane navigation is vim-aware (ctrl+hjkl goes to Neovim when it has focus). Moving a pane at the window edge re-splits it along the other axis. The config leaves arrow focus, close-tab, cycle-pane and workspace keys empty.",
+    groups: [
+      {
+        name: "Tabs & workspaces",
+        items: [
+          { seq: ["⌃Space", "c"], d: "New tab", t: "custom" },
+          { seq: ["⌃Space", "⇧n"], d: "New workspace", t: "custom" },
+          { seq: ["⌃Space", ","], d: "Rename tab", t: "custom" },
+          { seq: ["⌃Space", "$"], d: "Rename workspace", t: "custom" },
+          { seq: ["⌃Space", "1…9"], d: "Switch to tab 1–9", t: "custom" },
+          { seq: ["⌃Space", "< / >"], d: "Move tab backward / forward", t: "custom" },
+        ],
+      },
+      {
+        name: "Panes",
+        items: [
+          { seq: ["⌃Space", "%"], d: "Split vertically", t: "custom" },
+          { seq: ["⌃Space", "\""], d: "Split horizontally", t: "custom" },
+          { seq: ["⌃Space", "l"], d: "Focus last pane", t: "custom" },
+          { seq: ["⌃Space", "d"], d: "Detach", t: "custom" },
+          { seq: ["⌃Space", "g"], d: "Jump to anything (navigator)", t: "custom" },
+        ],
+      },
+      {
+        name: "No prefix — vim-aware",
+        items: [
+          { k: "⌃h/j/k/l", d: "Navigate left/down/up/right <span class='subnote'>(vim gets the key at its edge)</span>", t: "custom" },
+          { k: "⌃⇧h/j/k/l", d: "Move pane left/down/up/right", t: "custom" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "rex",
+    app: "Rex",
+    short: "Rex",
+    tagline: "multiplexer · prefix ⌃Space",
+    accent: "#d3869b",
+    source: "config/rex/init.lua",
+    note: "Herdr's successor. Vocabulary: workspace → <b>session</b>, pane → <b>block</b>. Prefix <b>⌃Space</b>. Ctrl+hjkl is vim-aware in the same way as Herdr.",
+    groups: [
+      {
+        name: "Tabs & sessions",
+        items: [
+          { seq: ["⌃Space", "c"], d: "New tab", t: "custom" },
+          { seq: ["⌃Space", "n / p"], d: "Next / previous tab", t: "custom" },
+          { seq: ["⌃Space", "1…9"], d: "Go to tab 1–9", t: "custom" },
+          { seq: ["⌃Space", ","], d: "Rename tab", t: "custom" },
+          { seq: ["⌃Space", "< / >"], d: "Move tab backward / forward", t: "custom" },
+          { seq: ["⌃Space", "⇧n"], d: "New session", t: "custom" },
+          { seq: ["⌃Space", "$"], d: "Rename session", t: "custom" },
+          { seq: ["⌃Space", "g"], d: "Switch session (fuzzy picker)", t: "custom" },
+          { seq: ["⌃Space", "⇧g"], d: "Command palette", t: "custom" },
+          { seq: ["⌃Space", "⇧a"], d: "Toggle sidebar activity", t: "custom" },
+        ],
+      },
+      {
+        name: "Panes",
+        items: [
+          { seq: ["⌃Space", "%"], d: "Split right", t: "custom" },
+          { seq: ["⌃Space", "\""], d: "Split down", t: "custom" },
+          { seq: ["⌃Space", "x"], d: "Close pane", t: "custom" },
+          { seq: ["⌃Space", "z"], d: "Zoom pane", t: "custom" },
+          { seq: ["⌃Space", "l"], d: "Focus previous pane", t: "custom" },
+          { seq: ["⌃Space", "o / ;"], d: "Focus next / previous pane", t: "custom" },
+          { seq: ["⌃Space", "d"], d: "Close client <span class='subnote'>(sessions keep running)</span>", t: "custom" },
+          { seq: ["⌃Space", "⌃Space"], d: "Send literal prefix <span class='subnote'>(press twice)</span>", t: "custom" },
+        ],
+      },
+      {
+        name: "No prefix — vim-aware",
+        items: [
+          { k: "⌃h/j/k/l", d: "Navigate left/down/up/right", t: "custom" },
+          { k: "⌃⇧h/j/k/l", d: "Move pane left/down/up/right", t: "custom" },
+        ],
+      },
+      {
+        name: "Client / terminal",
+        items: [
+          { k: "⌘=", d: "Increase font size", t: "custom" },
+          { k: "⌘-", d: "Decrease font size", t: "custom" },
+          { k: "⌘0", d: "Reset font size", t: "custom" },
+          { k: "⌘⇧P", d: "Command palette", t: "custom" },
+          { k: "⌘d / ⌘⇧d", d: "Split — explicitly unbound", t: "off" },
+          { k: "⌘C / ⌘V", d: "Copy / paste <span class='subnote'>(built in, not bound)</span>", t: "default" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "nvim",
+    app: "Neovim",
+    short: "Neovim",
+    tagline: "editor · leader Space",
+    accent: "#8ec07c",
+    source: "config/nvim/lua/craftznake/**",
+    note: "<b>Leader = Space.</b> Which-key shows the leader groups. Ctrl+hjkl crosses split edges into Rex/Herdr/tmux, so the same motion works across the whole stack.",
+    groups: [
+      {
+        name: "Global",
+        items: [
+          { k: "Esc", d: "Clear search highlights", t: "custom" },
+          { k: "⌃d / ⌃u", d: "Half-page down/up <span class='subnote'>(native; remapped to center with zz)</span>", t: "custom" },
+          { k: "n / N", d: "Next/previous match <span class='subnote'>(native; remapped to center with zz)</span>", t: "custom" },
+          { k: "Leader+p", d: "Paste over selection without yanking <span class='subnote'>(visual)</span>", t: "custom" },
+          { k: "Leader+y / Leader+Y", d: "Yank to system clipboard", t: "custom" },
+          { k: "Q", d: "Disabled (no Ex mode)", t: "custom" },
+          { k: "dw", d: "Delete word backward <span class='subnote'>(remapped to vb_d)</span>", t: "custom" },
+          { k: "[q / ]q", d: "Previous / next quickfix entry", t: "custom" },
+          { k: "[Q / ]Q", d: "First / last quickfix entry", t: "custom" },
+          { k: "⌃i / ⌃o", d: "Jump forward / backward <span class='subnote'>(native; re-declared only for the description)</span>", t: "default" },
+          { k: "Leader+- / Leader+|", d: "Split window below / right", t: "custom" },
+          { k: "Leader+Tab Tab", d: "New tab", t: "custom" },
+          { k: "Leader+Tab o", d: "Close other tabs", t: "custom" },
+        ],
+      },
+      {
+        name: "Windows & navigation",
+        items: [
+          { k: "⌃h/j/k/l", d: "Go to split left/down/up/right <span class='subnote'>(crosses into multiplexer at the edge)</span>", t: "custom" },
+          { k: "⌃\\", d: "Previous window (tmux)", t: "custom" },
+          { k: "⌃w ←/→", d: "Resize window narrower / wider", t: "custom" },
+          { k: "⌃w ↑/↓", d: "Resize window taller / shorter", t: "custom" },
+          { k: "⌃w d", d: "Close window", t: "custom" },
+          { k: "Tab / ⇧Tab", d: "Next / previous buffer (bufferline)", t: "custom" },
+        ],
+      },
+      {
+        name: "LSP (on attach)",
+        items: [
+          { k: "gd", d: "Go to definition", t: "custom" },
+          { k: "gr", d: "Go to references", t: "custom" },
+          { k: "gi", d: "Go to implementation", t: "custom" },
+          { k: "gc", d: "Code action", t: "custom" },
+          { k: "K", d: "Hover documentation", t: "custom" },
+          { k: "⌃k", d: "Signature help <span class='subnote'>(insert)</span>", t: "custom" },
+          { k: "Leader v r n", d: "Rename symbol", t: "custom" },
+          { k: "gl", d: "Show diagnostic float", t: "custom" },
+          { k: "[d / ]d", d: "Previous / next diagnostic", t: "custom" },
+          { k: "Leader x q / x Q", d: "Diagnostics → quickfix <span class='subnote'>(buffer / all)</span>", t: "custom" },
+          { k: "Leader t l", d: "Toggle LSPs", t: "custom" },
+        ],
+      },
+      {
+        name: "Completion (blink.cmp)",
+        items: [
+          { k: "⌃y", d: "Show completion menu", t: "custom" },
+          { k: "⌃e", d: "Cancel menu", t: "custom" },
+          { k: "Enter", d: "Accept completion when menu is open", t: "custom" },
+          { k: "⌃p / ⌃n", d: "Previous / next item", t: "custom" },
+          { k: "⌃u / ⌃d", d: "Scroll docs up / down", t: "custom" },
+          { k: "Tab / ⇧Tab", d: "Accept / snippet forward · backward", t: "custom" },
+        ],
+      },
+      {
+        name: "Telescope & search",
+        items: [
+          { k: ";f", d: "Find files", t: "custom" },
+          { k: ";r", d: "Live grep", t: "custom" },
+          { k: ";b", d: "Buffers", t: "custom" },
+          { k: ";d / ;D", d: "Diagnostics <span class='subnote'>(buffer / all)</span>", t: "custom" },
+          { k: ";;", d: "Resume last search", t: "custom" },
+          { k: "⌃|", d: "Open selection in horizontal split", t: "custom" },
+          { k: "⌃-", d: "Open selection in vertical split", t: "custom" },
+        ],
+      },
+      {
+        name: "Oil (file explorer)",
+        items: [
+          { k: "-", d: "Open parent directory", t: "custom" },
+          { k: "_", d: "Open cwd (root)", t: "custom" },
+          { k: "Enter", d: "Open entry", t: "custom" },
+          { k: "⌃w v / s / t", d: "Open in vsplit / split / new tab", t: "custom" },
+          { k: "⌃p / P", d: "Preview", t: "custom" },
+          { k: "R", d: "Refresh", t: "custom" },
+          { k: "` / ~", d: "cd here / cd here (tab)", t: "custom" },
+          { k: "gs", d: "Change sort", t: "custom" },
+          { k: "gx", d: "Open externally", t: "custom" },
+          { k: "g.", d: "Toggle hidden files", t: "custom" },
+          { k: "? / q", d: "Help / close", t: "custom" },
+        ],
+      },
+      {
+        name: "Harpoon",
+        items: [
+          { k: "Leader a", d: "Add current file", t: "custom" },
+          { k: "Leader A", d: "Prepend current file", t: "custom" },
+          { k: "⌃e", d: "Toggle quick menu", t: "custom" },
+          { k: "Leader 1…4", d: "Jump to file 1–4", t: "custom" },
+          { k: "Leader r1…r4", d: "Replace slot 1–4 with current file", t: "custom" },
+        ],
+      },
+      {
+        name: "UI toggles",
+        items: [
+          { k: "Leader t u", d: "Undo tree", t: "custom" },
+          { k: "Leader u t", d: "Toggle transparency", t: "custom" },
+          { k: "Leader t c", d: "Toggle cloak (secrets)", t: "custom" },
+        ],
+      },
+      {
+        name: "Ex commands",
+        items: [
+          { k: ":ZenMode / :FullMode", d: "Switch plugin set", t: "custom" },
+          { k: ":FormatDisable[!] / Enable[!] / Status", d: "Autoformat control", t: "custom" },
+          { k: ":Fmt", d: "Format range or buffer", t: "custom" },
+          { k: ":Lint / :LintList / :LintGrammar", d: "Lint buffer / list linters / grammar", t: "custom" },
+          { k: ":Diag / :DiagAll", d: "Diagnostics into quickfix", t: "custom" },
+          { k: ":AgentDiff [rev]", d: "Inline diff overlay (jj rev, default @-)", t: "custom" },
+          { k: ":Blame", d: "Git/jj blame view", t: "custom" },
+          { k: ":Quote", d: "Copy selection as fenced markdown", t: "custom" },
+          { k: ":Ex [dir]", d: "Oil file explorer", t: "custom" },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: "zsh",
+    app: "Zsh",
+    short: "Zsh",
+    tagline: "shell · vi mode",
+    accent: "#83a598",
+    source: "config/zsh/craftznake/*.zsh",
+    note: "zsh-vi-mode gives standard vi editing; the binds below are the ones added on top. History search is <b>pattern-based</b> (globs like <code>e*z*s*h*</code>), not plain substring.",
+    groups: [
+      {
+        name: "Vi mode (zsh-vi-mode defaults)",
+        items: [
+          { k: "Esc", d: "Normal mode", t: "default" },
+          { k: "i / a", d: "Insert / append", t: "default" },
+          { k: "v / V", d: "Visual / visual-line", t: "default" },
+          { k: "h j k l", d: "Motions <span class='subnote'>(also w / b / e)</span>", t: "default" },
+          { k: "/", d: "Search history; <b>n</b> / <b>N</b> next / previous", t: "default" },
+          { k: "dd / yy / p", d: "Delete line / yank line / paste", t: "default" },
+          { k: "u / ⌃r", d: "Undo / redo", t: "default" },
+          { k: "ciw / caw", d: "Change inner / around word", t: "default" },
+        ],
+      },
+      {
+        name: "Custom bindings",
+        items: [
+          { k: "⌃r", d: "Pattern history search backward <span class='subnote'>(insert & emacs)</span>", t: "custom" },
+          { k: "⌃s", d: "Pattern history search forward", t: "custom" },
+          { k: "⌥v", d: "Edit command line in $EDITOR (nvim) <span class='subnote'>(insert & cmd)</span>", t: "custom" },
+          { k: "↑ / ↓", d: "History substring search <span class='subnote'>(insert)</span>", t: "custom" },
+          { k: "k / j", d: "History search up / down <span class='subnote'>(normal)</span>", t: "custom" },
+        ],
+      },
+      {
+        name: "Abbreviations",
+        items: [
+          { k: "Space", d: "Expand alias/abbreviation at the cursor", t: "custom" },
+          { k: "⌃Space", d: "Insert a literal space, bypass expansion", t: "custom" },
+          { k: "Space", d: "Literal space while searching <span class='subnote'>(isearch)</span>", t: "custom" },
+        ],
+      },
+    ],
+  },
+
+
+
+
+];
+
+/* ------------------------------------------------------------------ *
+ * Rendering
+ * ------------------------------------------------------------------ */
+const KEY_LABELS = {
+  plus: "+",
+  minus: "−",
+  comma: ",",
+  period: ".",
+  space: "Space",
+  CapsLock: "Caps Lock",
+  tab: "Tab",
+  enter: "Enter",
+  backslash: "\\",
+};
+const MOD_RE = /^(⌘|⌥|⌃|⇧|⌃⌥⌘|Hyper|Leader|Prefix|Super|Ctrl|Alt|Shift|Cmd|⌃⇧)$/;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function keycap(token) {
+  const raw = token.trim();
+  const label = KEY_LABELS[raw] ?? raw;
+  let cls = "keycap";
+  if (raw === "Hyper" || raw === "Leader" || raw === "Prefix") cls += " special";
+  else if (MOD_RE.test(raw)) cls += " mod";
+  if (/[\/]/.test(raw)) cls += " multi";
+  return `<kbd class="${cls}">${esc(label)}</kbd>`;
+}
+
+function chord(str) {
+  return str
+    .split("+")
+    .filter((p) => p !== "")
+    .map(keycap)
+    .join('<span class="plus">+</span>');
+}
+
+function renderSequence(str) {
+  return str
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(chord)
+    .join('<span class="arrow">›</span>');
+}
+
+function renderKeys(item) {
+  if (Array.isArray(item.seq)) {
+    return item.seq.map(chord).join('<span class="arrow">›</span>');
+  }
+  // "a / b" means either chord; spaces inside one alternative mean a sequence.
+  return (item.k || "")
+    .split(/\s+\/\s+/)
+    .map(renderSequence)
+    .join('<span class="or">or</span>');
+}
+
+const TAG_LABEL = {
+  custom: "custom",
+  default: "default",
+  disabled: "disabled",
+  off: "unbound",
+  mode: "mode",
+};
+
+function renderPill(t) {
+  if (!t || !TAG_LABEL[t]) return "";
+  const cls = t === "mode" ? "default" : t;
+  return ` <span class="pill ${cls}">${TAG_LABEL[t]}</span>`;
+}
+
+const cardsEl = document.getElementById("cards");
+const statsEl = document.getElementById("stats");
+const emptyEl = document.getElementById("empty");
+const filtersEl = document.getElementById("filters");
+const qEl = document.getElementById("q");
+
+let totalRows = 0;
+const sectionCounts = {};
+const allCards = [];
+
+DATA.forEach((sec) => {
+  let count = 0;
+  const groups = sec.groups
+    .map((g) => {
+      const rows = g.items
+        .map((item) => {
+          count++;
+          totalRows++;
+          const keyHtml = renderKeys(item);
+          const plainDesc = item.d.replace(/<[^>]+>/g, " ");
+          const text = `${sec.app} ${sec.short} ${g.name} ${item.k || (item.seq || []).join(" ")} ${plainDesc} ${item.t || ""}`.toLowerCase();
+          return `<div class="row" data-search="${esc(text)}">
+            <div class="keys">${keyHtml}</div>
+            <div class="desc">${item.d}${renderPill(item.t)}</div>
+          </div>`;
+        })
+        .join("\n");
+      return `<div class="group">
+        <h3><span>${esc(g.name)}</span><span class="rule"></span></h3>
+        ${rows}
+      </div>`;
+    })
+    .join("\n");
+
+  sectionCounts[sec.id] = count;
+
+  const article = document.createElement("section");
+  article.className = "card";
+  article.dataset.app = sec.id;
+  article.style.setProperty("--accent", sec.accent || "#fabd2f");
+  article.dataset.total = count;
+  article.innerHTML = `
+    <details open>
+      <summary>
+        <span class="dot"></span>
+        <h2>${esc(sec.app)}</h2>
+        <span class="tagline">${esc(sec.tagline)}</span>
+        <span class="count">${count}</span>
+        <span class="chev">▶</span>
+      </summary>
+      <div class="card-body">
+        ${sec.note ? `<p class="note">${sec.note}</p>` : ""}
+        ${groups}
+        ${sec.source ? `<p class="source">${esc(sec.source)}</p>` : ""}
+      </div>
+    </details>`;
+  allCards.push(article);
+});
+
+/* ------------------------------------------------------------------ *
+ * Masonry: distribute cards into the shortest column
+ * ------------------------------------------------------------------ */
+let columns = [];
+
+function desiredColumns() {
+  if (window.innerWidth <= 780) return 1;
+  if (window.innerWidth <= 1250) return 2;
+  return 3;
+}
+
+function resetColumns(n) {
+  cardsEl.textContent = "";
+  columns = [];
+  for (let i = 0; i < n; i++) {
+    const col = document.createElement("div");
+    col.className = "col";
+    cardsEl.appendChild(col);
+    columns.push(col);
+  }
+}
+
+function layoutCards() {
+  if (!columns.length) resetColumns(desiredColumns());
+
+  // Cards must be in the document to have a measurable width.
+  allCards.forEach((card) => {
+    if (!card.isConnected) columns[0].appendChild(card);
+  });
+
+  const gap = parseFloat(getComputedStyle(cardsEl).columnGap || getComputedStyle(cardsEl).gap) || 17.6;
+  const order = new Map(allCards.map((card, i) => [card, i]));
+
+  const visible = allCards
+    .filter((card) => !card.hidden)
+    .map((card) => ({ card, h: card.getBoundingClientRect().height }));
+
+  // The first cards (system → editor → shell) anchor the top row, so the page
+  // opens in a sensible order. The rest go longest-first into the shortest
+  // column to balance the result. Each column is then put back into config
+  // order so it still reads top-to-bottom.
+  const buckets = columns.map(() => []);
+  const heights = new Array(columns.length).fill(0);
+
+  const anchors = visible.slice(0, columns.length);
+  const anchored = new Set(anchors.map((entry) => entry.card));
+  anchors.forEach((entry, i) => {
+    buckets[i].push(entry);
+    heights[i] += entry.h + gap;
+  });
+
+  visible
+    .filter((entry) => !anchored.has(entry.card))
+    .sort((a, b) => b.h - a.h)
+    .forEach((entry) => {
+      let target = 0;
+      for (let i = 1; i < heights.length; i++) {
+        if (heights[i] < heights[target]) target = i;
+      }
+      buckets[target].push(entry);
+      heights[target] += entry.h + gap;
+    });
+
+  buckets.forEach((bucket, i) => {
+    bucket
+      .sort((a, b) => order.get(a.card) - order.get(b.card))
+      .forEach((entry) => columns[i].appendChild(entry.card));
+    columns[i].hidden = bucket.length === 0;
+  });
+
+  allCards.filter((card) => card.hidden).forEach((card) => columns[0].appendChild(card));
+}
+
+const cardsStart = () => {
+  resetColumns(desiredColumns());
+  layoutCards();
+};
+
+/* stats */
+const appCount = DATA.length;
+const groupCount = DATA.reduce((n, s) => n + s.groups.length, 0);
+statsEl.innerHTML = `
+  <span><b>${totalRows}</b> bindings</span>
+  <span><b>${appCount}</b> apps</span>
+  <span><b>${groupCount}</b> groups</span>`;
+
+/* filter chips */
+const filterDefs = [{ id: "all", label: "All" }, ...DATA.map((s) => ({ id: s.id, label: s.short }))];
+filterDefs.forEach((f) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.filter = f.id;
+  b.setAttribute("aria-pressed", f.id === "all" ? "true" : "false");
+  b.innerHTML = f.id === "all"
+    ? `${f.label}<span class="n">${totalRows}</span>`
+    : `${esc(f.label)}<span class="n">${sectionCounts[f.id]}</span>`;
+  filtersEl.appendChild(b);
+});
+
+let activeFilter = "all";
+
+function apply() {
+  const q = qEl.value.trim().toLowerCase();
+  let visibleTotal = 0;
+
+  document.querySelectorAll(".card").forEach((card) => {
+    const matchesApp = activeFilter === "all" || card.dataset.app === activeFilter;
+    let cardVisible = 0;
+    let groupHasVisible = new Map();
+
+    card.querySelectorAll(".row").forEach((row) => {
+      const ok = matchesApp && (!q || row.dataset.search.includes(q));
+      row.hidden = !ok;
+      if (ok) {
+        cardVisible++;
+        const group = row.closest(".group");
+        groupHasVisible.set(group, (groupHasVisible.get(group) || 0) + 1);
+      }
+    });
+
+    card.querySelectorAll(".group").forEach((group) => {
+      const has = groupHasVisible.get(group) || 0;
+      group.hidden = has === 0;
+      const h3 = group.querySelector("h3");
+      if (h3 && !h3.dataset.orig) h3.dataset.orig = h3.firstElementChild.textContent;
+      if (h3) h3.firstElementChild.textContent = h3.dataset.orig;
+      if (has && q) {
+        h3.firstElementChild.innerHTML = `${esc(h3.dataset.orig)} <span class="subnote">· ${has}</span>`;
+      }
+    });
+
+    card.hidden = cardVisible === 0;
+    const total = card.dataset.total;
+    card.querySelector(".count").textContent =
+      q || activeFilter !== "all" ? `${cardVisible}/${total}` : total;
+    if (cardVisible > 0) {
+      visibleTotal += cardVisible;
+      if (q) card.querySelector("details").open = true;
+    }
+  });
+
+  emptyEl.hidden = visibleTotal !== 0;
+  layoutCards();
+}
+
+filtersEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  filtersEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  apply();
+});
+
+qEl.addEventListener("input", apply);
+qEl.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    qEl.value = "";
+    apply();
+    qEl.blur();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== qEl && !/input|textarea/i.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    qEl.focus();
+    qEl.select();
+  }
+});
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (desiredColumns() !== columns.length) {
+      cardsStart();
+      apply();
+    } else {
+      layoutCards();
+    }
+  }, 120);
+});
+
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = true));
+});
+
+document.getElementById("expand").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = true));
+});
+document.getElementById("collapse").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = false));
+});
+document.getElementById("print").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = true));
+  setTimeout(() => window.print(), 60);
+});
+
+/* first paint */
+cardsStart();
+apply();
+</script>
+</body>
+</html>

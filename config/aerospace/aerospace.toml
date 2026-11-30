@@ -1,3 +1,4 @@
+config-version = 2
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
@@ -63,6 +64,7 @@ outer.right = 0
 [mode.main.binding]
 cmd-h = "macos-native-minimize"
 cmd-alt-h = []  # Disable "hide others"
+alt-shift-q = "close"  # i3: $mod+Shift+q kill
 alt-shift-9 = "flatten-workspace-tree"  # Flatten the tree of the focused workspace
 alt-shift-f = "fullscreen"  # Toggle fullscreen Disable alt-f as is is word backward in emacs
 alt-s = "layout v_accordion"  # 'layout stacking' in i3
@@ -71,31 +73,55 @@ alt-e = "layout tiles"  # 'layout toggle split' in i3
 alt-shift-e = "layout horizontal vertical"  # rotate
 alt-shift-c = "reload-config"
 alt-shift-r = "exec-and-forget /bin/sh -c '$HOME/.config/aerospace/restore-workspaces.py'"  # Sort all windows back to their rule-defined workspaces
-alt-shift-t = "layout floating tiling"  # 'floating toggle' in i3
+alt-shift-t = "layout floating tiling"  # i3: $mod+Shift+space floating toggle (alias)
+alt-shift-space = "layout floating tiling"  # i3: $mod+Shift+space floating toggle
 alt-r = "mode resize"
 alt-f = "exec-and-forget aerospace list-windows --workspace focused --interactive --fzf | aerospace focus --window-id -"  # find window
 
+# ── Focus / move / join (i3 parity, vim home row) ────────────────────────────
+# i3                          AeroSpace
+# $mod+j/k/l/;       focus    alt-h/j/k/l
+# $mod+Shift+j/k/l/; move     alt-shift-h/j/k/l
+# (no i3 default)     join    alt-ctrl-h/j/k/l
+#
+# NOTE: i3 also aliases focus/move to $mod+Left and $mod+Shift+Left. Those alias
+# chords are deliberately NOT bound here. On macOS $mod == alt, and AeroSpace's
+# event tap is session-wide: binding alt-arrow or alt-shift-arrow silently
+# swallows ⌥←/→ (word-jump) and ⇧⌥←/→ (word-select) in every app. Arrow keys
+# stay free for text editing; h/j/k/l is the only window-move surface.
+#
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-# See: https://nikitabobko.github.io/AeroSpace/commands#move
-# See: https://nikitabobko.github.io/AeroSpace/commands#join-with
-# inner monitor movement
 alt-h = "focus left --boundaries all-monitors-outer-frame --boundaries-action wrap-around-the-workspace"
 alt-j = "focus down --boundaries all-monitors-outer-frame --boundaries-action wrap-around-the-workspace"
 alt-k = "focus up --boundaries all-monitors-outer-frame --boundaries-action wrap-around-the-workspace"
 alt-l = "focus right --boundaries all-monitors-outer-frame --boundaries-action wrap-around-the-workspace"
 alt-o = "focus-back-and-forth"
-alt-shift-h = "move left"
-alt-shift-j = "move down"
-alt-shift-k = "move up"
-alt-shift-l = "move right"
+# See: https://nikitabobko.github.io/AeroSpace/commands#move
+# --boundaries all-monitors-outer-frame is what makes this i3-like: the window
+# moves inside its workspace first, and once it sits at the workspace edge the
+# very same command walks it onto the adjacent monitor (joining that monitor's
+# visible workspace, the same way i3 moves a container onto another output).
+# Plain `move` stops dead at the edge - that is why it never felt like i3.
+# One command, so no flicker and no scripting.
+alt-shift-h = "move left --boundaries all-monitors-outer-frame"
+alt-shift-j = "move down --boundaries all-monitors-outer-frame"
+alt-shift-k = "move up --boundaries all-monitors-outer-frame"
+alt-shift-l = "move right --boundaries all-monitors-outer-frame"
+# See: https://nikitabobko.github.io/AeroSpace/commands#join-with
 alt-ctrl-h = "join-with left"
 alt-ctrl-j = "join-with down"
 alt-ctrl-k = "join-with up"
 alt-ctrl-l = "join-with right"
-alt-shift-left = "move-node-to-monitor --focus-follows-window left"
-alt-shift-down = "move-node-to-monitor --focus-follows-window down"
-alt-shift-up = "move-node-to-monitor --focus-follows-window up"
-alt-shift-right = "move-node-to-monitor --focus-follows-window right"
+
+# ── Move window to another output (deterministic variant) ───────────────────
+# alt-shift-h/j/k/l above already crosses monitors at the workspace edge, so
+# these are only for "jump to the next screen regardless of where the window
+# sits". i3 ships no default for that; $mod+Ctrl+Shift+<dir> is the family
+# convention, and it keeps ⇧⌥←/→ free for apps.
+alt-ctrl-shift-left = "move-node-to-monitor --focus-follows-window left"
+alt-ctrl-shift-down = "move-node-to-monitor --focus-follows-window down"
+alt-ctrl-shift-up = "move-node-to-monitor --focus-follows-window up"
+alt-ctrl-shift-right = "move-node-to-monitor --focus-follows-window right"
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
 # Mnemonic workspaces: T=Terminal/Development, B=Browser/web (work), C=Communication,
@@ -128,6 +154,11 @@ h = "resize width -50"
 j = "resize height +50"
 k = "resize height -50"
 l = "resize width +50"
+# i3 resize mode also accepts the arrow keys
+left = "resize width -50"
+down = "resize height +50"
+up = "resize height -50"
+right = "resize width +50"
 enter = "mode main"
 esc = "mode main"
 
@@ -149,8 +180,11 @@ if.app-id = "com.mitchellh.ghostty"
 run = ["move-node-to-workspace T", "layout tiling"]
 
 [[on-window-detected]]
+if.app-id = "com.superlogical.rex"
+run = "move-node-to-workspace T"  # T - Terminal/Development stuffs
+
+[[on-window-detected]]
 if.app-id = "sh.rexa.Rexa"
-# mnemonics T - Terminal/Development stuffs
 run = "move-node-to-workspace T"
 
 [[on-window-detected]]

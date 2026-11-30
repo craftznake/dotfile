@@ -9,19 +9,31 @@
                             {
                                 "from": {
                                     "key_code": "escape",
-                                    "modifiers": { "mandatory": ["shift"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "grave_accent_and_tilde",
-                                        "modifiers": ["shift"]
+                                        "modifiers": [
+                                            "shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
                             },
                             {
-                                "from": { "key_code": "escape" },
-                                "to": [{ "key_code": "grave_accent_and_tilde" }],
+                                "from": {
+                                    "key_code": "escape"
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "grave_accent_and_tilde"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -33,15 +45,26 @@
                                 "description": "capslock = esc(click) | hyper(hold)",
                                 "from": {
                                     "key_code": "caps_lock",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_control",
-                                        "modifiers": ["right_command", "right_option"]
+                                        "modifiers": [
+                                            "right_command",
+                                            "right_option"
+                                        ]
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "escape" }],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
@@ -49,28 +72,22 @@
                                 "from": {
                                     "key_code": "escape",
                                     "modifiers": {
-                                        "mandatory": ["right_command", "right_control", "right_option"],
-                                        "optional": ["caps_lock"]
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "caps_lock",
-                                        "modifiers": ["left_control"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "description": "command + spacebar = emoji",
-                                "from": {
-                                    "key_code": "spacebar",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "spacebar",
-                                        "modifiers": ["left_control", "left_command"]
+                                        "modifiers": [
+                                            "left_control"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -84,21 +101,40 @@
                                 "description": "h = left",
                                 "from": {
                                     "key_code": "h",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "left_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "left_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": "option + h = option + left (move by word)",
                                 "from": {
                                     "key_code": "h",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -107,12 +143,21 @@
                                 "description": "command + h = shift + left (select)",
                                 "from": {
                                     "key_code": "h",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_shift"]
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -121,12 +166,23 @@
                                 "description": "option + command + h = option + shift + left (select by word)",
                                 "from": {
                                     "key_code": "h",
-                                    "modifiers": { "mandatory": ["left_option", "left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -135,21 +191,40 @@
                                 "description": "j = down",
                                 "from": {
                                     "key_code": "j",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "down_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "down_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": "option + j = option + down (move by word)",
                                 "from": {
                                     "key_code": "j",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -158,12 +233,21 @@
                                 "description": "command + j = shift + down (select)",
                                 "from": {
                                     "key_code": "j",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_shift"]
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -172,12 +256,23 @@
                                 "description": "option + command + j = option + shift + down (select by word)",
                                 "from": {
                                     "key_code": "j",
-                                    "modifiers": { "mandatory": ["left_option", "left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -186,21 +281,40 @@
                                 "description": "k = up",
                                 "from": {
                                     "key_code": "k",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "up_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "up_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": "option + k = option + up (move by word)",
                                 "from": {
                                     "key_code": "k",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -209,12 +323,21 @@
                                 "description": "command + k = shift + up (select)",
                                 "from": {
                                     "key_code": "k",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_shift"]
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -223,12 +346,23 @@
                                 "description": "option + command + k = option + shift + up (select by word)",
                                 "from": {
                                     "key_code": "k",
-                                    "modifiers": { "mandatory": ["left_option", "left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -237,21 +371,40 @@
                                 "description": "l = right",
                                 "from": {
                                     "key_code": "l",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "right_arrow" }],
+                                "to": [
+                                    {
+                                        "key_code": "right_arrow"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": "option + l = option + right (move by word)",
                                 "from": {
                                     "key_code": "l",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -260,12 +413,21 @@
                                 "description": "command + l = shift + right (select)",
                                 "from": {
                                     "key_code": "l",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_shift"]
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -274,12 +436,23 @@
                                 "description": "option + command + l = option + shift + right (select by word)",
                                 "from": {
                                     "key_code": "l",
-                                    "modifiers": { "mandatory": ["left_option", "left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -288,12 +461,20 @@
                                 "description": "u = command + up: top of document",
                                 "from": {
                                     "key_code": "u",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -302,12 +483,22 @@
                                 "description": "command + u = command + shift + up: select to top of document",
                                 "from": {
                                     "key_code": "u",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -316,12 +507,20 @@
                                 "description": "i = command + left: start of line",
                                 "from": {
                                     "key_code": "i",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -330,12 +529,22 @@
                                 "description": "command + i = command + shift + left: select to start of line",
                                 "from": {
                                     "key_code": "i",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -344,12 +553,20 @@
                                 "description": "o = command + right: end of line",
                                 "from": {
                                     "key_code": "o",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -358,12 +575,22 @@
                                 "description": "command + o = command + shift + right: select to end of line",
                                 "from": {
                                     "key_code": "o",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -372,12 +599,20 @@
                                 "description": "p = command + down: end of paragraph",
                                 "from": {
                                     "key_code": "p",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_command"]
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -386,12 +621,22 @@
                                 "description": "command + p = command + shift + down: select to end of paragraph",
                                 "from": {
                                     "key_code": "p",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_command", "left_shift"]
+                                        "modifiers": [
+                                            "left_command",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -405,12 +650,22 @@
                                 "description": "option + m = move line down",
                                 "from": {
                                     "key_code": "m",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "down_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -419,12 +674,22 @@
                                 "description": "option + , = move line up",
                                 "from": {
                                     "key_code": "comma",
-                                    "modifiers": { "mandatory": ["left_option", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_option",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "up_arrow",
-                                        "modifiers": ["left_option", "left_shift"]
+                                        "modifiers": [
+                                            "left_option",
+                                            "left_shift"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -433,14 +698,26 @@
                                 "description": "command + n = delete whole line",
                                 "from": {
                                     "key_code": "n",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_shift", "left_command"]
+                                        "modifiers": [
+                                            "left_shift",
+                                            "left_command"
+                                        ]
                                     },
-                                    { "key_code": "delete_or_backspace" }
+                                    {
+                                        "key_code": "delete_or_backspace"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -448,12 +725,21 @@
                                 "description": "command + m = delete word ahead",
                                 "from": {
                                     "key_code": "m",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "delete_or_backspace",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -462,12 +748,21 @@
                                 "description": "command + , = delete word after",
                                 "from": {
                                     "key_code": "comma",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "delete_forward",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -476,14 +771,26 @@
                                 "description": "command + . = delete whole line",
                                 "from": {
                                     "key_code": "period",
-                                    "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_shift", "left_command"]
+                                        "modifiers": [
+                                            "left_shift",
+                                            "left_command"
+                                        ]
                                     },
-                                    { "key_code": "delete_or_backspace" }
+                                    {
+                                        "key_code": "delete_or_backspace"
+                                    }
                                 ],
                                 "type": "basic"
                             },
@@ -491,12 +798,20 @@
                                 "description": "n = delete a word ahead",
                                 "from": {
                                     "key_code": "n",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "delete_or_backspace",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -505,30 +820,58 @@
                                 "description": "m = delete a char ahead",
                                 "from": {
                                     "key_code": "m",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "delete_or_backspace" }],
+                                "to": [
+                                    {
+                                        "key_code": "delete_or_backspace"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": ", = delete a char after",
                                 "from": {
                                     "key_code": "comma",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
-                                "to": [{ "key_code": "delete_forward" }],
+                                "to": [
+                                    {
+                                        "key_code": "delete_forward"
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
                                 "description": ". = delete a word after",
                                 "from": {
                                     "key_code": "period",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option"] }
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "right_command",
+                                            "right_control",
+                                            "right_option"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "delete_forward",
-                                        "modifiers": ["left_option"]
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ],
                                 "type": "basic"
@@ -573,7 +916,9 @@
             ],
             "name": "Default profile",
             "selected": true,
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            "virtual_hid_keyboard": {
+                "keyboard_type_v2": "ansi"
+            }
         }
     ]
 }
