@@ -1,3 +1,4 @@
+--[[
 vim.pack.add({
     'https://github.com/nvim-lua/plenary.nvim',
     { src = 'https://github.com/nvim-telescope/telescope-fzf-native.nvim', name = 'telescope-fzf-native.nvim' },
@@ -102,3 +103,4 @@ vim.keymap.set("n", ";b", function() builtin.buffers() end, { desc = "Open [B]uf
 vim.keymap.set("n", ";d", function() builtin.diagnostics({ bufnr = 0 }) end, { desc = "Open [D]iagnostics (buffer)" })
 vim.keymap.set("n", ";D", function() builtin.diagnostics() end, { desc = "Open [D]iagnostics (all)" })
 vim.keymap.set("n", ";;", function() builtin.resume() end, { desc = "Telescope Resume Last Search" })
+--]]

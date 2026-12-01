@@ -79,6 +79,7 @@
       "wezterm"
       "zed"
       "zen"
+      "neovide-app"
     ];
   };
   programs.zsh.enable = true;

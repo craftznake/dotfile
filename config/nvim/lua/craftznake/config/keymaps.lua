@@ -34,12 +34,14 @@ keymap.set("n", "<leader>Y", [["+Y]], opts)
 keymap.set("n", "Q", "<nop>")
 
 -- Quickfix navigation
-keymap.set("n", "[q", ":cprevious<CR>", { desc = "Previous Quickfix Entry" })
-keymap.set("n", "]q", ":cnext<CR>", { desc = "Next Quickfix Entry" })
-keymap.set("n", "[Q", ":cfirst<CR>", { desc = "First Quickfix Entry" })
-keymap.set("n", "]Q", ":clast<CR>", { desc = "Last Quickfix Entry" })
+-- `:keepjumps` keeps these out of the jumplist: [q/]q are treated as movement
+-- inside the current jumplist item, so <C-o> / <C-i> still walk the real jumps.
+keymap.set("n", "[q", ":keepjumps cprevious<CR>", { desc = "Previous Quickfix Entry" })
+keymap.set("n", "]q", ":keepjumps cnext<CR>", { desc = "Next Quickfix Entry" })
+keymap.set("n", "[Q", ":keepjumps cfirst<CR>", { desc = "First Quickfix Entry" })
+keymap.set("n", "]Q", ":keepjumps clast<CR>", { desc = "Last Quickfix Entry" })
 
-keymap.set('n', '<C-i>', '<C-i>', { desc = 'Jump Forward' })
+keymap.set('n', '<C-t>', '<C-o>', { desc = 'Jump Backward' })
 keymap.set('n', '<C-o>', '<C-o>', { desc = 'Jump Backward' })
 keymap.set("n", "<leader>w", "<c-w>", { desc = "Windows", remap = true })
 keymap.set("n", "<leader>-", "<C-W>s", { desc = "Split Window Below", remap = true })

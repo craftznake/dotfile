@@ -126,11 +126,14 @@ local function repo_for(path)
     return nil, nil
 end
 
-local function file_diff(kind, root, relpath, group)
+-- Selected commit in the bottom split, like `jj show` / `git show`: the
+-- commit metadata (ids, author, committer, description) followed by the diff
+-- for every file in that commit, not just the blamed file.
+local function show_commit(kind, root, group)
     if kind == 'git' then
-        return run({ 'git', '-C', root, 'show', '--format=fuller', '--no-ext-diff', group.id, '--', relpath }, root)
+        return run({ 'git', '-C', root, 'show', '--format=fuller', '--no-ext-diff', group.id }, root)
     end
-    return run({ 'jj', '--repository', root, 'diff', '--git', '-r', group.id, '--', relpath }, root)
+    return run({ 'jj', '--repository', root, 'show', '--git', '-r', group.id }, root)
 end
 
 local praise_colors = {
@@ -396,7 +399,7 @@ local function praise_current_file()
             pcall(vim.api.nvim_win_close, state.diff_win, true)
         end
 
-        local diff, err = file_diff(kind, root, relpath, group)
+        local diff, err = show_commit(kind, root, group)
         if not diff then
             vim.notify('Praise diff: ' .. tostring(err), vim.log.levels.ERROR)
             return
@@ -423,7 +426,7 @@ local function praise_current_file()
     vim.keymap.set('n', '<CR>', show_selected_diff, {
         buffer = list_buf,
         silent = true,
-        desc = 'Show selected commit diff',
+        desc = 'Show selected commit (metadata + file diff)',
     })
 
     state.augroup = vim.api.nvim_create_augroup('PraiseExplorer' .. list_buf, { clear = true })

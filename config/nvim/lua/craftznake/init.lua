@@ -18,6 +18,7 @@ require("craftznake.config.autocmds")
 require("craftznake.config.theme").setup()
 require("craftznake.config.packs")
 require("craftznake.commands.quote")
+require("craftznake.commands.cp")
 require("craftznake.plugins")
 
 -- Reload one of our modules in place, e.g. :lua R("craftznake.config.options")

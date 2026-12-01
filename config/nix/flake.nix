@@ -53,10 +53,13 @@
           '';
       inherit (machine) system;
 
+      # pinned Go module proxy
+      goproxy = machine.goproxy or (builtins.getEnv "GOPROXY");
+
       overlays = [
         rust-overlay.overlays.default
         jj-starship-overlay.overlays.default
-        (import ./overlays)
+        (import ./overlays { inherit goproxy; })
         (final: prev: { herdr = herdr.packages.${system}.default; })
       ];
 

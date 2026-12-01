@@ -64,8 +64,8 @@
       ripgrep
       shfmt
       starship
-      # terraform
-      # terraformer
+      terraform
+      terraformer
       tmux
       tpack
       tree

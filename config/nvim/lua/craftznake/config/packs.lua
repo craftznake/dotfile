@@ -6,10 +6,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
         local name = ev.data.spec.name
         local kind = ev.data.kind
 
-        -- Build telescope-fzf-native after install or update
-        if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
-            vim.system({ "make" }, { cwd = ev.data.path })
-        end
+        -- Build telescope-fzf-native after install or update.
+        -- Disabled with the telescope -> fzf-lua migration; restore together
+        -- with plugins/telescope.lua if rolling back.
+        -- if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
+        --     vim.system({ "make" }, { cwd = ev.data.path })
+        -- end
 
         -- Sync treesitter parsers after update
         if name == "nvim-treesitter" and kind == "update" then

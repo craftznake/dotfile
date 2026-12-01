@@ -33,7 +33,7 @@ vim.opt.showmode = false
 vim.opt.scrolloff = 10
 vim.opt.colorcolumn = "80"
 
-vim.opt.conceallevel = 0
+vim.opt.conceallevel = 1
 vim.opt.title = true
 vim.opt.autoindent = true
 vim.opt.cmdheight = 1

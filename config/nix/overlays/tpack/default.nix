@@ -1,7 +1,11 @@
+# `goproxy` is only used to fetch the modules; the vendored result is verified
+# against `go.sum`, so the `vendorHash` below is the same one nixpkgs uses. See
+# ../terraform/default.nix for why the export has to happen from `preBuild`.
 {
   lib,
   buildGoModule,
   fetchFromGitHub,
+  goproxy ? "",
 }:
 
 buildGoModule rec {
@@ -16,6 +20,12 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-83WSoE/jjwP8goeZe2iElAV0inLpKZQIGvvq9ef0gZI=";
+
+  preBuild = lib.optionalString (goproxy != "") ''
+    if [ -z "''${GOPROXY-}" ]; then
+      export GOPROXY=${lib.escapeShellArg goproxy}
+    fi
+  '';
 
   # The main package is in cmd/tpack
   subPackages = [ "cmd/tpack" ];

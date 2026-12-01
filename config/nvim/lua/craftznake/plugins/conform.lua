@@ -12,7 +12,7 @@ require("conform").setup({
         lsp_format = "fallback",
     },
     formatters_by_ft = {
-        go              = { "golangci-lint" },
+        go              = { "golangci_lint_file" },
         rust            = { "rustfmt" },
         json            = { "jq" },
         python          = { "black" },
@@ -26,6 +26,17 @@ require("conform").setup({
         zsh             = { "shfmt" },
     },
     formatters = {
+        -- golangci-lint's built-in conform formatter
+        golangci_lint_file = {
+            inherit = false,
+            command = "golangci-lint",
+            args = { "fmt", "$FILENAME" },
+            stdin = false,
+            -- Go tools skip dot-prefixed files, and golangci-lint silently
+            -- leaves them unformatted. Conform's default `.conform.$RANDOM.$FILENAME`
+            -- therefore made save a no-op.
+            tmpfile_format = "conform-fmt-$RANDOM-$FILENAME",
+        },
         prettierd = {
             condition = function()
                 return vim.fs.find(

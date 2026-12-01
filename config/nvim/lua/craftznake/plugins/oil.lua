@@ -47,18 +47,6 @@ vim.api.nvim_create_user_command("Ex", function(opts)
     vim.cmd("Oil " .. (opts.args or ""))
 end, { nargs = "?", complete = "dir", desc = "Oil file explorer" })
 
-vim.api.nvim_create_user_command("CpAbsPath", function()
-    local path = vim.fn.expand("%:p")
-    vim.fn.setreg("+", path)
-    vim.notify('Copied "' .. path .. '" to the clipboard!')
-end, {})
-
-vim.api.nvim_create_user_command("CpRelPath", function()
-    local path = vim.fn.expand("%")
-    vim.fn.setreg("+", path)
-    vim.notify('Copied "' .. path .. '" to the clipboard!')
-end, {})
-
 function _G.get_oil_winbar()
     local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
     local dir = oil.get_current_dir(bufnr)

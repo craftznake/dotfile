@@ -5,4 +5,9 @@
      uid = 501; # id -u
      home = "/Users/myuser"; # echo $HOME
      system = "aarch64-darwin"; # uname -m: arm64 -> aarch64-darwin
+
+     # Optional: corporate Go module proxy for derivations that have to
+     # download Go modules (see overlays/terraform). Omit to fall back to
+     # $GOPROXY at evaluation time.
+     # goproxy = "https://goproxy.example.com|https://artifactory.example.com/api/go/go-virtual";
 }

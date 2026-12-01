@@ -18,10 +18,10 @@ require("lualine").setup({
         theme = theme.lualine_theme(),
         always_divide_middle = true,
         disabled_filetypes = {
-            statusline = { "TelescopePrompt", "TelescopeResults", "TelescopePreview" },
+            statusline = { "fzf" },
             winbar = {},
         },
-        ignore_focus = { "TelescopePrompt", "TelescopeResults", "TelescopePreview" },
+        ignore_focus = { "fzf" },
         globalstatus = true,
         refresh = { statusline = 1000, tabline = 1000, winbar = 1000 },
     },

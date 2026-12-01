@@ -96,6 +96,7 @@ fi
 # Using a dimmed blue color for Kubernetes
 format = "[$output]($style) "
 style = "#619DC6"
+ignore_timeout = true
 
 [custom.jj]
 when = "jj-starship detect"
